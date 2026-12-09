@@ -1,0 +1,9 @@
+﻿<svg width="800" height="1000" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="1000" fill="#140A06"/>
+  <text x="50%" y="50%" font-family="Arial" font-size="40" fill="#F2480F" text-anchor="middle" dominant-baseline="middle">
+    Replace with hero.jpg
+  </text>
+  <text x="50%" y="55%" font-family="Arial" font-size="20" fill="#C9B8AD" text-anchor="middle" dominant-baseline="middle">
+    Magazine cover portrait
+  </text>
+</svg>

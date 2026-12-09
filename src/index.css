@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Inter+Tight:wght@700;800;900&family=Playfair+Display:ital,wght@1,400;1,500&display=swap');
+
+@import 'lenis/dist/lenis.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #140A06;
+  color: #FFFFFF;
+  overflow-x: hidden;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #140A06;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #F2480F, #FF7A1A);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF7A1A;
+}
+
+/* Gradient Mesh Background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(242, 72, 15, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 122, 26, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(242, 72, 15, 0.05) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Selection */
+::selection {
+  background: #F2480F;
+  color: #FFF8EA;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid #F2480F;
+  outline-offset: 4px;
+}
+
+/* Smooth image loading */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Utility classes */
+.text-gradient {
+  background: linear-gradient(135deg, #F2480F, #FF7A1A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.orange-glow {
+  box-shadow: 0 0 60px rgba(242, 72, 15, 0.3);
+}
+
+.glass-blur {
+  background: rgba(20, 10, 6, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Hide default cursor when custom cursor is active */
+.custom-cursor-active {
+  cursor: none;
+}
+
+.custom-cursor-active a,
+.custom-cursor-active button,
+.custom-cursor-active input,
+.custom-cursor-active textarea {
+  cursor: none;
+}

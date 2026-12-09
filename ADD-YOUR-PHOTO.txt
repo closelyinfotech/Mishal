@@ -1,0 +1,60 @@
+==============================================================================
+   HOW TO ADD THE PHOTO YOU UPLOADED (Black Dress Photo)
+==============================================================================
+
+STEP 1: Save Your Photo
+------------------------
+Take the photo you uploaded (the one with black dress, looking down) and 
+save it as a JPG file on your computer.
+
+Name it exactly: about.jpg
+
+
+STEP 2: Copy to Project
+------------------------
+Copy the file to this exact location:
+
+d:\Mishal\mishal-portfolio\public\images\about.jpg
+
+You can:
+- Drag and drop the file into that folder
+- Or copy-paste it into that folder
+
+
+STEP 3: See the Result
+------------------------
+The website will automatically refresh and show your photo in the About section!
+
+
+==============================================================================
+   NEED THE HERO IMAGE TOO?
+==============================================================================
+
+For the main hero section at the top, you'll need another photo.
+
+Name it: hero.jpg
+Put it in the same folder: d:\Mishal\mishal-portfolio\public\images\hero.jpg
+
+This should be your magazine-cover style portrait.
+
+
+==============================================================================
+   CURRENT STATUS
+==============================================================================
+
+✅ Development server is running at: http://localhost:3000/
+✅ All code is complete and working
+✅ Just waiting for your real photos!
+
+Right now it shows placeholder SVG images. Once you add your JPG files,
+they will automatically replace the placeholders.
+
+
+==============================================================================
+   FILE LOCATIONS AGAIN (in case you missed it):
+==============================================================================
+
+About photo:  d:\Mishal\mishal-portfolio\public\images\about.jpg
+Hero photo:   d:\Mishal\mishal-portfolio\public\images\hero.jpg
+
+That's it! Super simple. Just copy your photos to those exact locations.
