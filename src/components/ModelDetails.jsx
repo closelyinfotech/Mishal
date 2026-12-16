@@ -1,32 +1,7 @@
-import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { siteData } from '../data';
 
 const ModelDetails = () => {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    gsap.fromTo(
-      section.querySelector('.details-card'),
-      { opacity: 0, y: 60 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 70%',
-        },
-      }
-    );
-  }, []);
-
   const detailItems = [
     { label: 'Height', value: siteData.details.height },
     { label: 'Bust', value: siteData.details.bust },
@@ -41,50 +16,51 @@ const ModelDetails = () => {
   ];
 
   return (
-    <section ref={sectionRef} className="relative py-24 px-6 md:px-12 lg:px-24">
-      <div className="max-w-5xl mx-auto">
+    <section id="specs" className="relative py-20 px-5 sm:px-8 lg:px-10 bg-charcoal">
+      <div className="w-full grid lg:grid-cols-12 gap-10 items-start">
+        {/* Left Header */}
         <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
+          className="lg:col-span-4 space-y-4"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          <p className="text-orange-primary text-sm md:text-base font-medium tracking-wider uppercase mb-4">
-            Model Details
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-butter">
+            Comp Card
           </p>
-          <h2 className="text-4xl md:text-5xl font-tight font-black">
-            Professional <span className="text-gradient">Specifications</span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-normal text-cream leading-tight">
+            Model <span className="text-butter">Specs</span>
           </h2>
+          <p className="text-sm text-muted leading-relaxed">
+            Measurements &amp; profile details for fashion, editorial, and commercial casting.
+          </p>
         </motion.div>
 
-        <div className="details-card">
-          <div className="bg-cream rounded-card-lg p-8 md:p-12 border-2 border-orange-primary/30 shadow-2xl">
-            <div className="grid sm:grid-cols-2 gap-8">
-              {detailItems.map((item, index) => (
-                <motion.div
-                  key={index}
-                  className="flex justify-between items-baseline pb-4 border-b border-dark/10"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05, duration: 0.5 }}
-                >
-                  <span className="text-dark/60 font-medium text-sm uppercase tracking-wider">
-                    {item.label}
-                  </span>
-                  <span className="text-dark font-semibold text-base text-right ml-4">
-                    {item.value}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Decorative corner */}
-            <div className="absolute top-4 right-4 w-20 h-20 border-t-4 border-r-4 border-orange-primary rounded-tr-card opacity-30" />
-            <div className="absolute bottom-4 left-4 w-20 h-20 border-b-4 border-l-4 border-orange-primary rounded-bl-card opacity-30" />
+        {/* Right Specs Box */}
+        <motion.div
+          className="lg:col-span-8 bg-charcoal-surface border border-butter/15 p-6 sm:p-10"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+        >
+          <div className="grid sm:grid-cols-2 gap-x-10 gap-y-5">
+            {detailItems.map((item, index) => (
+              <div
+                key={index}
+                className="flex justify-between items-baseline pb-3.5 border-b border-cream/10"
+              >
+                <span className="text-xs sm:text-sm font-medium text-muted">
+                  {item.label}
+                </span>
+                <span className="text-sm sm:text-base font-semibold text-butter text-right ml-4">
+                  {item.value}
+                </span>
+              </div>
+            ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

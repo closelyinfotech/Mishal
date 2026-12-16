@@ -1,128 +1,146 @@
-import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { siteData } from '../data';
 
 const About = () => {
-  const sectionRef = useRef(null);
-  const imageRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    // Fade up animation for text blocks
-    gsap.fromTo(
-      section.querySelectorAll('.fade-up'),
-      { opacity: 0, y: 60 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        stagger: 0.2,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 80%',
-        },
-      }
-    );
-
-    // Parallax effect on image
-    if (imageRef.current) {
-      gsap.to(imageRef.current, {
-        y: -50,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: imageRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1,
-        },
-      });
-    }
-  }, []);
-
-  // Highlight specific words in the about text
-  const highlightText = (text, highlights) => {
-    let highlightedText = text;
-    highlights.forEach((word) => {
-      const regex = new RegExp(`\\b${word}\\b`, 'gi');
-      highlightedText = highlightedText.replace(
-        regex,
-        `<span class="text-orange-primary font-semibold">${word}</span>`
-      );
-    });
-    return highlightedText;
-  };
-
   const paragraphs = siteData.about.text.split('\n\n');
-  const highlightedParagraphs = paragraphs.map((p) =>
-    highlightText(p, siteData.about.highlights)
-  );
+
+  const scrollToSpecs = () => {
+    const el = document.getElementById('specs');
+    if (el) {
+      window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
+    }
+  };
 
   return (
     <section
       id="about"
-      ref={sectionRef}
-      className="relative py-24 md:py-32 px-6 md:px-12 lg:px-24"
+      className="relative py-20 md:py-28 px-5 sm:px-8 lg:px-10 bg-butter text-charcoal"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Left: Image */}
+      <div className="w-full">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: About Me + New WebP Portrait filling the empty space */}
           <motion.div
-            className="relative order-2 lg:order-1"
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            className="lg:col-span-4 space-y-8"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5 }}
           >
-            <div className="relative rounded-card-lg overflow-hidden border-2 border-orange-primary/30 shadow-2xl">
-              <div className="overflow-hidden">
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-normal text-charcoal leading-tight">
+              About Me
+            </h2>
+
+            <div className="bg-charcoal p-2 max-w-sm">
+              <div className="aspect-[3/4] overflow-hidden">
                 <img
-                  ref={imageRef}
-                  src="/images/About.jpeg"
-                  alt="Mishal - About Me"
-                  className="w-full h-auto object-cover hover-grow"
+                  src="/images/Mishal-candid.webp"
+                  alt="Mishal S - Candid Portrait"
+                  className="w-full h-full object-cover object-top"
                   loading="lazy"
                 />
               </div>
-              {/* Orange gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-orange-primary/10 via-transparent to-transparent pointer-events-none" />
             </div>
-
-            {/* Decorative element */}
-            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-gradient-to-br from-orange-primary to-orange-light blur-3xl opacity-30 rounded-full" />
           </motion.div>
 
-          {/* Right: Text Content */}
-          <div className="space-y-8 order-1 lg:order-2">
-            <div className="fade-up">
-              <p className="text-orange-primary text-sm md:text-base font-medium tracking-wider uppercase mb-4">
-                About Me
-              </p>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-tight font-black leading-tight">
-                Beauty Meets{' '}
-                <span className="text-gradient">Confidence</span>
-              </h2>
+          {/* Right 8 Columns: Staggered 01 Who I Am, 02 My Vision, Portrait + 03 My Approach */}
+          <div className="lg:col-span-8 space-y-12 md:space-y-14">
+            {/* Row 1: 01 Who I Am on the right */}
+            <div className="grid md:grid-cols-2 gap-8">
+              <motion.div
+                className="md:col-start-2 space-y-2"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.08 }}
+              >
+                <span className="inline-block text-xs font-bold tracking-widest text-charcoal">
+                  01
+                </span>
+                <h3 className="font-display text-lg sm:text-xl font-bold tracking-normal text-charcoal">
+                  Who I Am
+                </h3>
+                <p className="text-sm sm:text-base font-normal text-charcoal leading-relaxed">
+                  {paragraphs[0]}
+                </p>
+              </motion.div>
             </div>
 
-            {highlightedParagraphs.map((paragraph, index) => (
-              <div
-                key={index}
-                className="fade-up text-muted text-base md:text-lg leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: paragraph }}
-              />
-            ))}
-
-            {/* Quote */}
-            <div className="fade-up">
-              <div className="relative mt-12 pl-6 border-l-4 border-orange-primary">
-                <p className="text-xl md:text-2xl font-serif italic text-cream">
-                  "I am ready to learn, grow, and make my own mark in the modelling industry."
+            {/* Row 2: 02 My Vision on the left */}
+            <div className="grid md:grid-cols-2 gap-8">
+              <motion.div
+                className="space-y-2"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.12 }}
+              >
+                <span className="inline-block text-xs font-bold tracking-widest text-charcoal">
+                  02
+                </span>
+                <h3 className="font-display text-lg sm:text-xl font-bold tracking-normal text-charcoal">
+                  My Vision
+                </h3>
+                <p className="text-sm sm:text-base font-normal text-charcoal leading-relaxed">
+                  {paragraphs[1]}
                 </p>
-              </div>
+              </motion.div>
+            </div>
+
+            {/* Row 3: Portrait left + 03 My Approach & CTA right */}
+            <div className="grid md:grid-cols-2 gap-8 items-end">
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: 0.14 }}
+              >
+                <div className="bg-charcoal p-2 max-w-sm">
+                  <div className="aspect-[3/4] overflow-hidden">
+                    <img
+                      src="/images/About.jpeg"
+                      alt="Mishal S - About Me"
+                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="space-y-4"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: 0.18 }}
+              >
+                <div className="space-y-2">
+                  <span className="inline-block text-xs font-bold tracking-widest text-charcoal">
+                    03
+                  </span>
+                  <h3 className="font-display text-lg sm:text-xl font-bold tracking-normal text-charcoal">
+                    My Approach
+                  </h3>
+                  <p className="text-sm sm:text-base font-normal text-charcoal leading-relaxed">
+                    {paragraphs[2]}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2.5 pt-2">
+                  <button
+                    onClick={scrollToSpecs}
+                    className="w-9 h-9 rounded-full border border-charcoal/50 flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-butter transition-colors text-xs"
+                    aria-label="Go to specifications"
+                  >
+                    →
+                  </button>
+                  <button
+                    onClick={scrollToSpecs}
+                    className="px-6 py-2.5 rounded-full bg-charcoal text-butter text-xs font-semibold tracking-wide hover:bg-charcoal-surface transition-colors"
+                  >
+                    Get To Know Me
+                  </button>
+                </div>
+              </motion.div>
             </div>
           </div>
         </div>

@@ -11,7 +11,7 @@ const ScrollProgress = () => {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-primary to-orange-light origin-left z-[9997]"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-butter origin-left z-[9999]"
       style={{ scaleX }}
     />
   );

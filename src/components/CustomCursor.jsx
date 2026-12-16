@@ -64,7 +64,7 @@ const CustomCursor = () => {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 w-4 h-4 rounded-full bg-orange-primary pointer-events-none z-[9998] mix-blend-difference"
+      className="fixed top-0 left-0 w-3 h-3 rounded-full bg-ink/85 pointer-events-none z-[9998]"
       animate={{
         x: mousePosition.x - 8,
         y: mousePosition.y - 8,

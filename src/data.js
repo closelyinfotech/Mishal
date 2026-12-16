@@ -1,12 +1,12 @@
 // All content in one place for easy editing
 export const siteData = {
   // Personal Info
-  name: "Mishal",
+  name: "Mishal S",
   tagline: "Model • Fashion • Lifestyle",
   heroTitle: "Confidence Looks Good On You",
   heroHighlight: "Confidence",
   availableText: "Available for bookings",
-  
+
   // About Section
   about: {
     text: `I am Mishal, a passionate and confident individual with a strong interest in modelling and fashion. I believe beauty is not just about appearance, but also about confidence, personality, and inner strength.
@@ -16,7 +16,7 @@ I love exploring new opportunities, learning new things, and challenging myself.
 I believe in discipline, kindness, respect, and continuous self-improvement. I am ready to learn, grow, and make my own mark in the modelling industry.`,
     highlights: ["confidence", "individuality", "make my own mark"]
   },
-  
+
   // Model Details
   details: {
     height: "5'6\" (168 cm)",
@@ -24,13 +24,13 @@ I believe in discipline, kindness, respect, and continuous self-improvement. I a
     waist: "28\"",
     hips: "36\"",
     hair: "Black",
-    eyes: "Brown",
+    eyes: "Black",
     skinTone: "Warm Medium",
     shoeSize: "7 (US)",
     location: "Coimbatore, Tamil Nadu",
-    languages: ["English", "Tamil", "Hindi"]
+    languages: ["English", "Tamil", "Malayalam"]
   },
-  
+
   // Values
   values: [
     {
@@ -54,21 +54,21 @@ I believe in discipline, kindness, respect, and continuous self-improvement. I a
       icon: "→"
     }
   ],
-  
+
   // Stats
   stats: [
     { label: "Photoshoots", value: 25, suffix: "+" },
     { label: "Years Experience", value: 2, suffix: "" },
     { label: "Happy Clients", value: 15, suffix: "+" }
   ],
-  
+
   // Journey Quote
   journeyQuote: "Same Heart, Bigger Dreams.",
-  
+
   // Portfolio Categories
-  portfolioCategories: ["All", "Editorial", "Portrait", "Lifestyle"],
-  
-  // Gallery Images (add your image filenames here)
+  portfolioCategories: ["All", "Editorial", "Portrait"],
+
+  // Gallery Images (unique photos only)
   gallery: [
     {
       src: "/images/About.jpeg",
@@ -76,42 +76,22 @@ I believe in discipline, kindness, respect, and continuous self-improvement. I a
       category: "Editorial"
     },
     {
-      src: "/images/Mishal.jpeg",
+      src: "/images/Mishal.webp",
       alt: "Mishal magazine cover style portrait",
       category: "Portrait"
     },
-    {
-      src: "/images/About.jpeg",
-      alt: "Lifestyle photography",
-      category: "Lifestyle"
-    },
-    {
-      src: "/images/Mishal.jpeg",
-      alt: "Editorial fashion shoot",
-      category: "Editorial"
-    },
-    {
-      src: "/images/About.jpeg",
-      alt: "Portrait session",
-      category: "Portrait"
-    },
-    {
-      src: "/images/Mishal.jpeg",
-      alt: "Lifestyle moment",
-      category: "Lifestyle"
-    },
   ],
-  
+
   // Contact
   contact: {
-    instagram: "https://instagram.com/mishal",
-    whatsapp: "https://wa.me/919876543210",
-    email: "mishal@example.com"
+    instagram: "https://instagram.com/citrouille2302",
+    whatsapp: "https://wa.me/917010474651",
+    email: "mishals2302@gmail.com"
   },
-  
+
   // Social Links
   socials: [
-    { name: "Instagram", url: "https://instagram.com/mishal", icon: "instagram" },
-    { name: "WhatsApp", url: "https://wa.me/919876543210", icon: "whatsapp" }
+    { name: "Instagram", url: "https://instagram.com/citrouille2302", icon: "instagram" },
+    { name: "WhatsApp", url: "https://wa.me/917010474651", icon: "whatsapp" }
   ]
 };

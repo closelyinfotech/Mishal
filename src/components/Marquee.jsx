@@ -12,10 +12,9 @@ const Marquee = ({ reverse = false }) => {
     const content = marquee.querySelector('.marquee-content');
     const contentWidth = content.offsetWidth;
 
-    // Create seamless loop animation
     gsap.to(content, {
       x: reverse ? contentWidth : -contentWidth,
-      duration: 30,
+      duration: 32,
       ease: 'none',
       repeat: -1,
       modifiers: {
@@ -25,14 +24,15 @@ const Marquee = ({ reverse = false }) => {
   }, [reverse]);
 
   return (
-    <div className="relative overflow-hidden py-8 border-y border-orange-primary/20">
+    <div className="relative overflow-hidden py-4 bg-charcoal-dark border-y border-butter/15">
       <div ref={marqueeRef} className="whitespace-nowrap">
         <div className="marquee-content inline-block">
-          {/* Repeat text multiple times for seamless loop */}
-          {[...Array(20)].map((_, i) => (
+          {[...Array(14)].map((_, i) => (
             <span
               key={i}
-              className="inline-block text-4xl md:text-6xl font-tight font-black text-orange-primary/10 mx-8"
+              className={`inline-block font-display text-lg md:text-2xl font-extrabold uppercase tracking-[0.2em] mx-6 ${
+                i % 2 === 0 ? 'text-butter/75' : 'text-cream/60'
+              }`}
             >
               {text}
             </span>

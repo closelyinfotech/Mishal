@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // Components
 import Loader from './components/Loader';
-import CustomCursor from './components/CustomCursor';
 import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -54,20 +53,18 @@ function App() {
   return (
     <div className="App">
       <Loader />
-      <CustomCursor />
       <ScrollProgress />
       <Navbar />
       
       <main>
         <Hero />
-        <Marquee />
         <About />
+        <Marquee />
         <Values />
         <ModelDetails />
-        <Marquee reverse />
         <Portfolio />
         <Journey />
-        <Marquee />
+        <Marquee reverse />
         <Contact />
       </main>
       

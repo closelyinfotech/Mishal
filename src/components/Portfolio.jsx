@@ -1,130 +1,115 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { siteData } from '../data';
 
 const Portfolio = () => {
   const [activeCategory, setActiveCategory] = useState('All');
-  const [lightboxImage, setLightboxImage] = useState(null);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const items = section.querySelectorAll('.portfolio-item');
-    
-    gsap.fromTo(
-      items,
-      { opacity: 0, y: 60 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 70%',
-        },
-      }
-    );
-  }, [activeCategory]);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const filteredGallery =
     activeCategory === 'All'
       ? siteData.gallery
       : siteData.gallery.filter((item) => item.category === activeCategory);
 
+  const openLightbox = (index) => setLightboxIndex(index);
+  const closeLightbox = () => setLightboxIndex(null);
+
+  const showPrev = (e) => {
+    e.stopPropagation();
+    setLightboxIndex((prev) => (prev === 0 ? filteredGallery.length - 1 : prev - 1));
+  };
+
+  const showNext = (e) => {
+    e.stopPropagation();
+    setLightboxIndex((prev) => (prev === filteredGallery.length - 1 ? 0 : prev + 1));
+  };
+
+  const activeItem = lightboxIndex !== null ? filteredGallery[lightboxIndex] : null;
+
   return (
     <section
       id="portfolio"
-      ref={sectionRef}
-      className="relative py-24 md:py-32 px-6 md:px-12 lg:px-24"
+      className="relative py-20 md:py-24 px-5 sm:px-8 lg:px-10 bg-charcoal-dark/50 border-y border-butter/10"
     >
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
+      <div className="w-full">
+        {/* Header & Category Filters */}
         <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          <p className="text-orange-primary text-sm md:text-base font-medium tracking-wider uppercase mb-4">
-            Portfolio
-          </p>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-tight font-black mb-8">
-            My <span className="text-gradient">Work</span>
-          </h2>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-butter mb-2">
+              Lookbook Gallery
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-normal text-cream">
+              Selected <span className="text-butter">Work</span>
+            </h2>
+          </div>
 
-          {/* Category Filters */}
-          <div className="flex flex-wrap justify-center gap-4">
-            {siteData.portfolioCategories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 ${
-                  activeCategory === category
-                    ? 'bg-gradient-to-r from-orange-primary to-orange-light text-cream shadow-lg'
-                    : 'bg-cream/10 text-muted hover:bg-cream/20 border border-orange-primary/20'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
+          <div className="flex flex-wrap gap-2">
+            {siteData.portfolioCategories.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  onClick={() => {
+                    setActiveCategory(category);
+                    setLightboxIndex(null);
+                  }}
+                  className={`px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-colors duration-200 ${
+                    isActive
+                      ? 'bg-butter text-charcoal'
+                      : 'bg-charcoal-surface border border-butter/30 text-cream hover:border-butter hover:text-butter'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
           </div>
         </motion.div>
 
-        {/* Gallery Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="wait">
+        {/* Shadowless Gallery Grid */}
+        <div
+          className={`grid gap-6 ${
+            filteredGallery.length === 1
+              ? 'sm:grid-cols-1 max-w-md'
+              : filteredGallery.length === 2
+                ? 'sm:grid-cols-2 max-w-4xl'
+                : 'sm:grid-cols-2 lg:grid-cols-3'
+          }`}
+        >
+          <AnimatePresence mode="popLayout">
             {filteredGallery.map((item, index) => (
               <motion.div
-                key={item.src}
-                className="portfolio-item group relative overflow-hidden rounded-card-lg cursor-pointer"
+                key={`${item.category}-${item.src}-${index}`}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                onClick={() => setLightboxImage(item)}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, delay: index * 0.04 }}
+                onClick={() => openLightbox(index)}
+                className="group bg-charcoal-surface border border-butter/15 p-2.5 cursor-pointer hover:border-butter/60 transition-colors"
               >
-                <div className="relative aspect-[3/4] overflow-hidden rounded-card-lg border-2 border-orange-primary/30">
+                <div className="aspect-[3/4] w-full overflow-hidden">
                   <img
                     src={item.src}
                     alt={item.alt}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                     loading="lazy"
                   />
-                  
-                  {/* Orange overlay on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-orange-primary via-orange-primary/50 to-transparent opacity-0 group-hover:opacity-80 transition-opacity duration-500" />
-                  
-                  {/* Category tag */}
-                  <div className="absolute top-4 left-4 bg-cream/90 backdrop-blur-sm px-4 py-2 rounded-full text-xs font-semibold text-dark">
-                    {item.category}
-                  </div>
+                </div>
 
-                  {/* Zoom icon */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <div className="w-16 h-16 rounded-full bg-cream flex items-center justify-center">
-                      <svg
-                        className="w-8 h-8 text-orange-primary"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"
-                        />
-                      </svg>
-                    </div>
-                  </div>
+                <div className="pt-3 pb-1 px-1 flex items-center justify-between text-xs font-semibold tracking-wide">
+                  <span className="text-butter">
+                    0{index + 1} <span className="text-cream/45 mx-1">/</span> {item.category}
+                  </span>
+                  <span className="text-cream group-hover:text-butter transition-colors">
+                    Open ↗
+                  </span>
                 </div>
               </motion.div>
             ))}
@@ -134,37 +119,64 @@ const Portfolio = () => {
 
       {/* Lightbox */}
       <AnimatePresence>
-        {lightboxImage && (
+        {activeItem && (
           <motion.div
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-dark/95 backdrop-blur-xl p-6"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-charcoal-dark/95 backdrop-blur-md p-4 sm:p-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightboxImage(null)}
+            onClick={closeLightbox}
           >
             <motion.div
-              className="relative max-w-5xl max-h-[90vh]"
-              initial={{ scale: 0.8, opacity: 0 }}
+              className="relative max-w-3xl w-full bg-charcoal border border-butter/40 p-3 sm:p-4"
+              initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              transition={{ type: 'spring', damping: 25 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              transition={{ type: 'spring', damping: 28 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <img
-                src={lightboxImage.src}
-                alt={lightboxImage.alt}
-                className="w-full h-full object-contain rounded-card-lg"
-              />
-              
-              {/* Close button */}
-              <button
-                onClick={() => setLightboxImage(null)}
-                className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-cream flex items-center justify-center text-dark hover:bg-orange-primary hover:text-cream transition-colors duration-300"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
+              <div className="overflow-hidden flex items-center justify-center max-h-[75vh] bg-charcoal-dark">
+                <img
+                  src={activeItem.src}
+                  alt={activeItem.alt}
+                  className="max-h-[75vh] w-auto object-contain"
+                />
+              </div>
+
+              <div className="pt-3 px-1 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-butter">
+                    {activeItem.category}
+                  </span>
+                  <p className="text-xs sm:text-sm text-cream mt-0.5">{activeItem.alt}</p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={showPrev}
+                    className="w-9 h-9 rounded-full border border-butter/30 text-cream hover:border-butter hover:text-butter transition-colors flex items-center justify-center"
+                    aria-label="Previous image"
+                  >
+                    ←
+                  </button>
+                  <span className="text-xs text-muted px-1">
+                    {lightboxIndex + 1} / {filteredGallery.length}
+                  </span>
+                  <button
+                    onClick={showNext}
+                    className="w-9 h-9 rounded-full border border-butter/30 text-cream hover:border-butter hover:text-butter transition-colors flex items-center justify-center"
+                    aria-label="Next image"
+                  >
+                    →
+                  </button>
+                  <button
+                    onClick={closeLightbox}
+                    className="ml-2 px-4 py-2 rounded-full bg-butter text-charcoal text-[11px] font-bold uppercase tracking-wider hover:bg-butter-pale transition-colors"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
             </motion.div>
           </motion.div>
         )}

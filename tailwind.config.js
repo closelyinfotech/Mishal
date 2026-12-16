@@ -7,16 +7,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        dark: '#140A06',
-        'orange-primary': '#F2480F',
-        'orange-light': '#FF7A1A',
-        cream: '#FFF8EA',
-        muted: '#C9B8AD',
+        charcoal: '#111111',
+        'charcoal-dark': '#0A0A0A',
+        'charcoal-surface': '#1B1B1B',
+        butter: '#F7E78C',
+        'butter-pale': '#FFF7CC',
+        cream: '#FFFFFF',
+        muted: '#D4D0C8',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        tight: ['Inter Tight', 'Inter', 'sans-serif'],
-        serif: ['Playfair Display', 'serif'],
+        display: ['Poppins', 'Inter', 'sans-serif'],
       },
       borderRadius: {
         'card': '24px',

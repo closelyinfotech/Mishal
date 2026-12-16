@@ -4,55 +4,48 @@ import { siteData } from '../data';
 
 const Loader = () => {
   const [isLoading, setIsLoading] = useState(true);
-  const letters = siteData.name.split('');
 
   useEffect(() => {
-    // Hide loader after animation completes
     const timer = setTimeout(() => {
       setIsLoading(false);
       document.body.style.overflow = 'auto';
-    }, 3000);
+    }, 1000);
 
     document.body.style.overflow = 'hidden';
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = 'auto';
+    };
   }, []);
 
   return (
     <AnimatePresence>
       {isLoading && (
         <motion.div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-dark"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-charcoal px-6"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: 'easeInOut' }}
+          transition={{ duration: 0.45, ease: 'easeInOut' }}
         >
-          {/* Orange fill animation */}
           <motion.div
-            className="absolute inset-0 bg-gradient-to-br from-orange-primary to-orange-light"
-            initial={{ y: '100%' }}
-            animate={{ y: 0 }}
-            transition={{ duration: 1.5, ease: [0.76, 0, 0.24, 1] }}
-          />
-
-          {/* Letters revealing one by one */}
-          <div className="relative z-10 flex gap-3 md:gap-6">
-            {letters.map((letter, index) => (
-              <motion.span
-                key={index}
-                className="text-5xl md:text-8xl font-tight font-black text-cream"
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.8 + index * 0.1,
-                  ease: 'easeOut',
-                }}
-              >
-                {letter}
-              </motion.span>
-            ))}
-          </div>
+            className="flex flex-col items-center gap-4"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <span className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-wide text-butter">
+              {siteData.name}
+            </span>
+            <div className="w-40 h-[2px] bg-charcoal-surface overflow-hidden rounded-full">
+              <motion.div
+                className="h-full bg-butter"
+                initial={{ x: '-100%' }}
+                animate={{ x: '0%' }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
