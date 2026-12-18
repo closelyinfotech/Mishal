@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { siteData } from '../data';
+import { InstagramIcon, WhatsAppIcon, EmailIcon } from './SocialIcons';
 
 const Hero = () => {
   const scrollToSection = (id) => {
@@ -30,28 +31,34 @@ const Hero = () => {
             transition={{ delay: 1.0, duration: 0.6 }}
           >
             {/* Vertical Social Rail */}
-            <div className="hidden sm:flex flex-col gap-5 pb-20 lg:pb-28 text-xs font-semibold tracking-wider text-charcoal">
+            <div className="hidden sm:flex flex-col gap-4 pb-20 lg:pb-28 text-charcoal">
               <a
                 href={siteData.contact.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-charcoal/65 transition-colors"
+                aria-label="Instagram"
+                title="Instagram"
+                className="w-9 h-9 rounded-full border border-charcoal/25 flex items-center justify-center hover:bg-charcoal hover:text-butter transition-all duration-300"
               >
-                IG
+                <InstagramIcon className="w-4 h-4" />
               </a>
               <a
                 href={siteData.contact.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-charcoal/65 transition-colors"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+                className="w-9 h-9 rounded-full border border-charcoal/25 flex items-center justify-center hover:bg-charcoal hover:text-butter transition-all duration-300"
               >
-                WA
+                <WhatsAppIcon className="w-4 h-4" />
               </a>
               <a
                 href={`mailto:${siteData.contact.email}`}
-                className="hover:text-charcoal/65 transition-colors"
+                aria-label="Email"
+                title="Email"
+                className="w-9 h-9 rounded-full border border-charcoal/25 flex items-center justify-center hover:bg-charcoal hover:text-butter transition-all duration-300"
               >
-                EM
+                <EmailIcon className="w-4 h-4" />
               </a>
             </div>
 
@@ -88,9 +95,6 @@ const Hero = () => {
             {/* Clean Display Name in Poppins */}
             <div className="space-y-4">
               <div className="flex items-start gap-2 sm:gap-3">
-                <span className="text-xl sm:text-3xl font-semibold text-charcoal mt-1.5">
-                  ©
-                </span>
                 <h1 className="font-display font-bold tracking-normal leading-[1.06] text-charcoal">
                   <span className="block text-5xl sm:text-6xl xl:text-[4.5rem] uppercase tracking-wide whitespace-nowrap">
                     {siteData.name}

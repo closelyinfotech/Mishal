@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { siteData } from '../data';
 
 const Navbar = () => {
   const [activeSection, setActiveSection] = useState('home');
+  const [hoveredSection, setHoveredSection] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const clickLockTimeoutRef = useRef(null);
+  const isClickScrollingRef = useRef(false);
 
   const navItems = [
     { id: 'home', label: 'Home' },
@@ -17,32 +20,53 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = navItems.map((item) => ({
-        id: item.id,
-        element: document.getElementById(item.id),
-      }));
+      if (isClickScrollingRef.current) {
+        return;
+      }
 
       const scrollPosition = window.scrollY + 180;
+      let currentId = navItems[0].id;
+      let maxTop = -Infinity;
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
-        if (section.element && section.element.offsetTop <= scrollPosition) {
-          setActiveSection(section.id);
-          break;
+      for (const item of navItems) {
+        const element = document.getElementById(item.id);
+        if (element) {
+          const top = element.getBoundingClientRect().top + window.scrollY;
+          if (top <= scrollPosition && top > maxTop) {
+            maxTop = top;
+            currentId = item.id;
+          }
         }
       }
+
+      setActiveSection(currentId);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (clickLockTimeoutRef.current) {
+        clearTimeout(clickLockTimeoutRef.current);
+      }
+    };
   }, []);
 
   const scrollToSection = (id) => {
     setMobileOpen(false);
+    setActiveSection(id);
+    isClickScrollingRef.current = true;
+    if (clickLockTimeoutRef.current) {
+      clearTimeout(clickLockTimeoutRef.current);
+    }
+    clickLockTimeoutRef.current = setTimeout(() => {
+      isClickScrollingRef.current = false;
+    }, 850);
+
     const element = document.getElementById(id);
     if (element) {
       const offset = 72;
-      const elementPosition = element.offsetTop - offset;
+      const elementPosition = element.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({
         top: elementPosition,
         behavior: 'smooth',
@@ -64,33 +88,40 @@ const Navbar = () => {
             onClick={() => scrollToSection('home')}
             className="flex items-center gap-2.5 group"
           >
-            <svg
-              className="w-5 h-5 text-butter transition-transform duration-300 group-hover:rotate-90"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-            >
-              <path d="M5 5l14 14M19 5L5 19" strokeLinecap="round" />
-            </svg>
+
             <span className="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-cream">
               {siteData.name}
             </span>
           </button>
 
-          <nav className="hidden md:flex items-center gap-6">
+          <nav
+            className="hidden md:flex items-center gap-6"
+            onMouseLeave={() => setHoveredSection(null)}
+          >
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
+              const isHovered = hoveredSection === item.id;
+              const showIndicator = hoveredSection ? isHovered : isActive;
               return (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`relative text-xs sm:text-sm font-medium tracking-wide transition-colors duration-200 ${
-                    isActive ? 'text-butter font-semibold' : 'text-cream hover:text-butter'
-                  }`}
+                  onMouseEnter={() => setHoveredSection(item.id)}
+                  className={`relative py-1 text-xs sm:text-sm tracking-wide transition-colors duration-300 ease-out ${isActive
+                    ? 'text-butter font-semibold'
+                    : isHovered
+                      ? 'text-butter font-medium'
+                      : 'text-cream font-medium hover:text-butter'
+                    }`}
                 >
                   {item.label}
-                  {isActive && <span className="block h-[2px] bg-butter mt-0.5" />}
+                  {showIndicator && (
+                    <motion.span
+                      layoutId="navbar-underline"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="pointer-events-none absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-butter"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -99,13 +130,6 @@ const Navbar = () => {
 
         {/* Right: Circular Arrow + Pill CTA */}
         <div className="flex items-center gap-2.5">
-          <button
-            onClick={() => scrollToSection('portfolio')}
-            className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-butter/40 text-butter hover:bg-butter hover:text-charcoal transition-colors text-xs"
-            aria-label="Jump to portfolio"
-          >
-            →
-          </button>
           <button
             onClick={() => scrollToSection('portfolio')}
             className="px-5 py-2.5 rounded-full bg-butter text-charcoal text-xs font-semibold tracking-wide hover:bg-butter-pale transition-colors"
@@ -136,9 +160,8 @@ const Navbar = () => {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`text-left py-2 text-xs font-bold uppercase tracking-[0.16em] ${
-                  activeSection === item.id ? 'text-butter' : 'text-cream/80'
-                }`}
+                className={`text-left py-2 text-xs font-bold uppercase tracking-[0.16em] ${activeSection === item.id ? 'text-butter' : 'text-cream/80'
+                  }`}
               >
                 {item.label}
               </button>
