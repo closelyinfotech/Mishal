@@ -10,7 +10,7 @@ You mentioned you have photos. Please save them with these exact names in the `p
    - The magazine-cover style portrait you uploaded (the one you want on the hero section)
    - Recommended size: 800-1200px width
    
-2. **about.jpg**
+2. **About.webp**
    - The black dress photo (looking down with cream background)
    - Recommended size: 600-1000px width
 
@@ -27,14 +27,14 @@ d:\Mishal\mishal-portfolio\public\images\
 
 Make sure the filenames match exactly:
 - `hero.jpg` (or `hero.png`)
-- `about.jpg` (or `about.png`)
+- `About.webp` (or `about.png`)
 - `og-image.jpg` (or `og-image.png`)
 
 ## Step 3: Using Your Uploaded Photo
 
 The photo you uploaded (black dress, looking down) should be saved as:
 ```
-d:\Mishal\mishal-portfolio\public\images\about.jpg
+d:\Mishal\mishal-portfolio\public\images\About.webp
 ```
 
 ## Step 4: If You Have More Photos
@@ -69,7 +69,7 @@ Until you add your real photos, the site will show broken image icons. To test w
    - https://placeholder.com/
    - https://picsum.photos/800/1000
    
-2. Save them as `hero.jpg` and `about.jpg` in `public/images/`
+2. Save them as `hero.jpg` and `About.webp` in `public/images/`
 
 3. Replace them with your real photos later
 

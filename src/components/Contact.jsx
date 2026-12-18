@@ -10,32 +10,57 @@ const Contact = () => {
     projectType: 'Editorial Shoot',
     message: '',
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
+    if (statusMessage) {
+      setStatusMessage('');
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
 
-    console.log('Form submitted:', formData);
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const phone = formData.phone.trim();
+    const projectType = formData.projectType.trim();
+    const message = formData.message.trim();
 
-    setTimeout(() => {
-      alert('Thank you for reaching out! I will get back to you soon.');
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        projectType: 'Editorial Shoot',
-        message: '',
-      });
-      setIsSubmitting(false);
-    }, 1200);
+    if (!name || !email || !phone || !projectType || !message) {
+      setStatusMessage('Please fill in all fields before submitting.');
+      return;
+    }
+
+    const whatsappMessage = [
+      'Hello Mishal, I would like to discuss a booking/project:',
+      '',
+      `Full Name: ${name}`,
+      `Email Address: ${email}`,
+      `Phone Number: ${phone}`,
+      `Project Type: ${projectType}`,
+      `Project Details: ${message}`,
+    ].join('\n');
+
+    const whatsappUrl = `${siteData.contact.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    const openedWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!openedWindow) {
+      window.location.href = whatsappUrl;
+    }
+
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      projectType: 'Editorial Shoot',
+      message: '',
+    });
+    setStatusMessage('Redirecting to WhatsApp...');
   };
 
   const inputClasses =
@@ -141,13 +166,14 @@ const Contact = () => {
             <div className="grid sm:grid-cols-2 gap-6">
               <div>
                 <label className="block text-xs font-semibold text-butter mb-1.5">
-                  Phone Number
+                  Phone Number *
                 </label>
                 <input
                   type="tel"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
+                  required
                   className={inputClasses}
                   placeholder="+91 98765 43210"
                 />
@@ -172,6 +198,9 @@ const Contact = () => {
                   </option>
                   <option value="Lifestyle Shoot" className="bg-charcoal-surface text-cream">
                     Lifestyle Shoot
+                  </option>
+                  <option value="Traditional Shoot" className="bg-charcoal-surface text-cream">
+                    Traditional Shoot
                   </option>
                   <option value="Brand Collaboration" className="bg-charcoal-surface text-cream">
                     Brand Collaboration
@@ -198,17 +227,19 @@ const Contact = () => {
               />
             </div>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <span className="w-9 h-9 rounded-full border border-butter/40 flex items-center justify-center text-butter text-xs">
                 →
               </span>
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="px-7 py-2.5 rounded-full bg-butter text-charcoal text-xs font-semibold tracking-wide hover:bg-butter-pale transition-colors disabled:opacity-50"
+                className="px-7 py-2.5 rounded-full bg-butter text-charcoal text-xs font-semibold tracking-wide hover:bg-butter-pale transition-colors"
               >
-                {isSubmitting ? 'Sending...' : 'Submit Now'}
+                Submit via WhatsApp
               </button>
+              {statusMessage && (
+                <p className="text-xs text-butter ml-2">{statusMessage}</p>
+              )}
             </div>
           </form>
         </motion.div>

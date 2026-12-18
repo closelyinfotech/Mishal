@@ -66,19 +66,29 @@ I believe in discipline, kindness, respect, and continuous self-improvement. I a
   journeyQuote: "Same Heart, Bigger Dreams.",
 
   // Portfolio Categories
-  portfolioCategories: ["All", "Editorial", "Portrait"],
+  portfolioCategories: ["All", "Editorial", "Portrait", "Lifestyle", "Traditional"],
 
-  // Gallery Images (unique photos only)
+  // Gallery Images (unique WebP photos only)
   gallery: [
     {
-      src: "/images/About.jpeg",
-      alt: "Mishal in black dress editorial shoot",
+      src: "/images/About.webp",
+      alt: "Mishal in black dress studio editorial shoot",
       category: "Editorial"
     },
     {
-      src: "/images/Mishal.webp",
-      alt: "Mishal magazine cover style portrait",
+      src: "/images/Mishal-candid.webp",
+      alt: "Mishal over-the-shoulder studio portrait",
       category: "Portrait"
+    },
+    {
+      src: "/images/Mishal-candid2.webp",
+      alt: "Mishal candid studio portrait in black off-shoulder dress",
+      category: "Lifestyle"
+    },
+    {
+      src: "/images/Traditional.webp",
+      alt: "Mishal in traditional gold and green saree",
+      category: "Traditional"
     },
   ],
 

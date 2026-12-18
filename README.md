@@ -27,7 +27,7 @@ npm install
 
 Add your images to the `public/images/` folder:
 - `hero.jpg` - Your magazine-cover style portrait
-- `about.jpg` - Photo for the About section  
+- `About.webp` - Photo for the About section  
 - `og-image.jpg` - Social media preview image (1200x630px)
 
 ### 3. Update Content
@@ -63,7 +63,7 @@ mishal-portfolio/
 ├── public/
 │   └── images/           # Image assets
 │       ├── hero.jpg
-│       ├── about.jpg
+│       ├── About.webp
 │       └── og-image.jpg
 ├── src/
 │   ├── components/       # React components

@@ -79,7 +79,9 @@ const Portfolio = () => {
               ? 'sm:grid-cols-1 max-w-md'
               : filteredGallery.length === 2
                 ? 'sm:grid-cols-2 max-w-4xl'
-                : 'sm:grid-cols-2 lg:grid-cols-3'
+                : filteredGallery.length === 4
+                  ? 'sm:grid-cols-2 lg:grid-cols-4'
+                  : 'sm:grid-cols-2 lg:grid-cols-3'
           }`}
         >
           <AnimatePresence mode="popLayout">

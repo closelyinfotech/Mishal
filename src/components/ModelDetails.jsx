@@ -16,7 +16,7 @@ const ModelDetails = () => {
   ];
 
   return (
-    <section id="specs" className="relative py-20 px-5 sm:px-8 lg:px-10 bg-charcoal">
+    <section id="specs" className="relative py-20 px-5 sm:px-8 lg:px-10 bg-butter text-charcoal border-y border-charcoal/15">
       <div className="w-full grid lg:grid-cols-12 gap-10 items-start">
         {/* Left Header */}
         <motion.div
@@ -26,20 +26,20 @@ const ModelDetails = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-butter">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-charcoal/80">
             Comp Card
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-normal text-cream leading-tight">
-            Model <span className="text-butter">Specs</span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-normal text-charcoal leading-tight">
+            Model Specs
           </h2>
-          <p className="text-sm text-muted leading-relaxed">
+          <p className="text-sm text-charcoal/85 font-medium leading-relaxed">
             Measurements &amp; profile details for fashion, editorial, and commercial casting.
           </p>
         </motion.div>
 
         {/* Right Specs Box */}
         <motion.div
-          className="lg:col-span-8 bg-charcoal-surface border border-butter/15 p-6 sm:p-10"
+          className="lg:col-span-8 bg-butter-pale border border-charcoal/20 p-6 sm:p-10"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -49,12 +49,12 @@ const ModelDetails = () => {
             {detailItems.map((item, index) => (
               <div
                 key={index}
-                className="flex justify-between items-baseline pb-3.5 border-b border-cream/10"
+                className="flex justify-between items-baseline pb-3.5 border-b border-charcoal/15"
               >
-                <span className="text-xs sm:text-sm font-medium text-muted">
+                <span className="text-xs sm:text-sm font-semibold text-charcoal/75">
                   {item.label}
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-butter text-right ml-4">
+                <span className="text-sm sm:text-base font-bold text-charcoal text-right ml-4">
                   {item.value}
                 </span>
               </div>

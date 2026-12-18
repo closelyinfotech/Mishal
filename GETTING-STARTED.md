@@ -19,21 +19,21 @@ Right now, the site uses placeholder SVG images. To add your real photos:
 The photo you shared (black dress, looking down) should be:
 
 1. Saved as a JPG file
-2. Named `about.jpg`
-3. Placed in: `d:\Mishal\mishal-portfolio\public\images\about.jpg`
+2. Named `About.webp`
+3. Placed in: `d:\Mishal\mishal-portfolio\public\images\About.webp`
 
 ### Option 2: Add All Photos
 
 You need 2 main photos:
 
 1. **hero.jpg** - Your magazine-style portrait for the hero section
-2. **about.jpg** - The black dress photo for the About section
+2. **About.webp** - The black dress photo for the About section
 
 **How to add them:**
 
 ```
 1. Find your photos on your computer
-2. Rename them to exactly: hero.jpg and about.jpg
+2. Rename them to exactly: hero.jpg and About.webp
 3. Copy them to: d:\Mishal\mishal-portfolio\public\images\
 4. The website will automatically update!
 ```
@@ -44,7 +44,7 @@ d:\Mishal\mishal-portfolio\
   └── public\
       └── images\
           ├── hero.jpg    ← Magazine portrait goes here
-          └── about.jpg   ← Black dress photo goes here
+          └── About.webp   ← Black dress photo goes here
 ```
 
 ---
@@ -157,7 +157,7 @@ Push your code to GitHub and enable GitHub Pages in settings.
 ## 💡 Tips
 
 1. **Broken Images?** 
-   - Make sure your photos are named exactly `hero.jpg` and `about.jpg`
+   - Make sure your photos are named exactly `hero.jpg` and `About.webp`
    - They must be in `public/images/` folder
 
 2. **Need More Portfolio Photos?**
@@ -199,7 +199,7 @@ mishal-portfolio/
 ├── public/
 │   └── images/           ← PUT YOUR PHOTOS HERE
 │       ├── hero.jpg      ← Add this
-│       ├── about.jpg     ← Add this
+│       ├── About.webp     ← Add this
 │       └── og-image.jpg  ← Add this (optional)
 │
 ├── src/

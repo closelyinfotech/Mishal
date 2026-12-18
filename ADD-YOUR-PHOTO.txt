@@ -7,14 +7,14 @@ STEP 1: Save Your Photo
 Take the photo you uploaded (the one with black dress, looking down) and 
 save it as a JPG file on your computer.
 
-Name it exactly: about.jpg
+Name it exactly: About.webp
 
 
 STEP 2: Copy to Project
 ------------------------
 Copy the file to this exact location:
 
-d:\Mishal\mishal-portfolio\public\images\about.jpg
+d:\Mishal\mishal-portfolio\public\images\About.webp
 
 You can:
 - Drag and drop the file into that folder
@@ -54,7 +54,7 @@ they will automatically replace the placeholders.
    FILE LOCATIONS AGAIN (in case you missed it):
 ==============================================================================
 
-About photo:  d:\Mishal\mishal-portfolio\public\images\about.jpg
+About photo:  d:\Mishal\mishal-portfolio\public\images\About.webp
 Hero photo:   d:\Mishal\mishal-portfolio\public\images\hero.jpg
 
 That's it! Super simple. Just copy your photos to those exact locations.

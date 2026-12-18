@@ -9,7 +9,6 @@ import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import Values from './components/Values';
 import ModelDetails from './components/ModelDetails';
 import Marquee from './components/Marquee';
 import Portfolio from './components/Portfolio';
@@ -60,7 +59,6 @@ function App() {
         <Hero />
         <About />
         <Marquee />
-        <Values />
         <ModelDetails />
         <Portfolio />
         <Journey />
